@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brod-Ric | Training design and management for supply chain teams</title>
+<meta name="description" content="Short, scenario-based training on feedback, change, and hard conversations for supply chain managers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#f1f3f4; --paper:#ffffff; --ink:#111a22; --steel:#56626c; --line:#cfd5d9;
+  --safety:#f2b705; --dock:#1f4e79;
+  --head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--floor);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:var(--dock)}
+:focus-visible{outline:3px solid var(--dock);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;max-width:14ch}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;margin-bottom:10px}
+h3{font-size:1.4rem;font-weight:600}
+p{margin:0 0 1em;max-width:64ch}
+.lede{font-size:1.15rem;color:var(--steel)}
+
+/* Header */
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--head);font-weight:700;font-size:1.6rem;text-decoration:none;color:var(--ink)}
+nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a:hover{text-decoration:underline}
+
+/* Hero: painted floor line */
+.hero{background:var(--paper);padding:72px 0 56px;border-bottom:1px solid var(--line);position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+  background:repeating-linear-gradient(135deg,var(--safety) 0 18px,var(--ink) 18px 36px)}
+.hero p{margin-top:20px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;font-weight:600;border-radius:4px;margin-top:8px}
+.btn:hover{background:var(--dock)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:10px}
+.btn.alt:hover{background:var(--ink);color:#fff}
+
+/* Problem */
+.problem{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:760px){.problem{grid-template-columns:1fr}}
+.problem ul{margin:0;padding-left:1.1em;color:var(--steel)}
+.problem li{margin-bottom:.5em}
+
+/* Portfolio: pallet label cards (the memorable element) */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:28px}
+.label{background:var(--paper);border:2px solid var(--ink);display:flex;flex-direction:column}
+.label .bars{height:30px;margin:12px 14px 0;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 11px,var(--ink) 11px 14px,transparent 14px 17px)}
+.label .body{padding:14px 16px 8px}
+.label dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.95rem;border-top:2px solid var(--ink);padding-top:10px}
+.label dt{font-weight:600}
+.label dd{margin:0;color:var(--steel)}
+.label .foot{margin-top:auto;border-top:2px dashed var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{background:var(--safety);color:var(--ink);font-weight:600;font-size:.85rem;padding:2px 8px}
+.slot{background:var(--floor);border:2px dashed var(--line);color:var(--steel);text-align:center;padding:22px 10px;margin:12px 0 0;font-size:.9rem}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:24px}
+.services div{border-top:4px solid var(--ink);padding-top:12px}
+.services h3{margin-bottom:6px}
+
+/* Process */
+ol.steps{list-style:none;counter-reset:s;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+ol.steps li{counter-increment:s;border-left:4px solid var(--safety);padding-left:14px}
+ol.steps li::before{content:"Step " counter(s);font-weight:600;color:var(--steel);display:block;font-size:.9rem}
+
+/* About + contact */
+.about{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:start}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+.photo{background:var(--line);aspect-ratio:1;display:grid;place-items:center;color:var(--steel);font-size:.9rem;text-align:center;padding:10px}
+.contact{background:var(--ink);color:#fff}
+.contact .lede{color:#c7d0d6}
+.contact .btn{background:var(--safety);color:var(--ink)}
+.contact .btn:hover{background:#fff}
+.contact a:not(.btn){color:#fff}
+footer{padding:24px 0;color:var(--steel);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<!-- WIX: Header = Strip with logo text + horizontal menu -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Brod-Ric</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- WIX: Hero = Strip, heading + paragraph + 2 buttons. Use the hazard-stripe line as a divider image/shape -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Training managers actually use on the floor.</h1>
+    <p class="lede">Brod-Ric designs and runs training for supply chain teams. Feedback, change, and hard conversations, built from real warehouse, carrier, and supplier situations.</p>
+    <a class="btn" href="#contact">Book a 15-minute call</a>
+    <a class="btn alt" href="#work">See sample work</a>
+  </div>
+</section>
+
+<!-- WIX: Strip with two text columns -->
+<section>
+  <div class="wrap problem">
+    <div>
+      <h2>Most managers were promoted for what they know, not how they lead.</h2>
+      <p class="lede">Nobody trains a great picker, planner, or buyer on how to give feedback or lead a team through a new system.</p>
+    </div>
+    <ul>
+      <li>Repeat errors that never get addressed directly</li>
+      <li>Shift handoffs that lose information</li>
+      <li>New systems that stall because teams push back</li>
+      <li>Good people leaving over how they’re managed</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WIX: Strip with Repeater or Gallery (cards). Each card = Box with text; replace .slot with an Embed (Vimeo/YouTube) or an image/GIF of the module -->
+<section id="work">
+  <div class="wrap">
+    <h2>Sample work</h2>
+    <p class="lede">Each piece is short, scenario-based, and built for the shift, not the classroom. Replace these placeholders with your real samples.</p>
+    <div class="grid">
+
+      <article class="label">
+        <div class="bars" aria-hidden="true"></div>
+        <div class="body">
+          <h3>Feedback for shift leads</h3>
+          <div class="slot">Embed module preview or screenshot</div>
+          <dl>
+            <dt>Format</dt><dd>Micro-learning</dd>
+            <dt>Length</dt><dd>5 minutes</dd>
+            <dt>Audience</dt><dd>Shift leads, supervisors</dd>
+            <dt>Skill</dt><dd>Giving feedback</dd>
+          </dl>
+        </div>
+        <div class="foot"><span class="tag">Sample</span><a href="#contact">Request the demo</a></div>
+      </article>
+
+      <article class="label">
+        <div class="bars" aria-hidden="true"></div>
+        <div class="body">
+          <h3>The late supplier call</h3>
+          <div class="slot">Embed video thumbnail</div>
+          <dl>
+            <dt>Format</dt><dd>Branching scenario video</dd>
+            <dt>Length</dt><dd>8 minutes, 4 decisions</dd>
+            <dt>Audience</dt><dd>Procurement, operations managers</dd>
+            <dt>Skill</dt><dd>Crucial conversations</dd>
+          </dl>
+        </div>
+        <div class="foot"><span class="tag">Sample</span><a href="#contact">Request the demo</a></div>
+      </article>
+
+      <article class="label">
+        <div class="bars" aria-hidden="true"></div>
+        <div class="body">
+          <h3>Rolling out a new system</h3>
+          <div class="slot">Embed video thumbnail</div>
+          <dl>
+            <dt>Format</dt><dd>Branching scenario video</dd>
+            <dt>Length</dt><dd>10 minutes, 4 decisions</dd>
+            <dt>Audience</dt><dd>Site and area managers</dd>
+            <dt>Skill</dt><dd>Leading change</dd>
+          </dl>
+        </div>
+        <div class="foot"><span class="tag">Sample</span><a href="#contact">Request the demo</a></div>
+      </article>
+
+      <article class="label">
+        <div class="bars" aria-hidden="true"></div>
+        <div class="body">
+          <h3>New manager plan</h3>
+          <div class="slot">Embed PDF preview image</div>
+          <dl>
+            <dt>Format</dt><dd>12-week coaching plan</dd>
+            <dt>Length</dt><dd>One action per week</dd>
+            <dt>Audience</dt><dd>First-time managers</dd>
+            <dt>Skill</dt><dd>One-on-ones, delegation, conflict</dd>
+          </dl>
+        </div>
+        <div class="foot"><span class="tag">Sample</span><a href="#contact">Request the plan</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- WIX: Strip with 3 columns -->
+<section id="services">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <div class="services">
+      <div>
+        <h3>Design</h3>
+        <p>Micro-learning, interactive scenario videos, and coaching plans built around your operation and your language.</p>
+      </div>
+      <div>
+        <h3>Run</h3>
+        <p>I schedule sessions, send communications, and track completion so training doesn’t depend on someone’s spare time.</p>
+      </div>
+      <div>
+        <h3>Keep current</h3>
+        <p>A monthly or quarterly retainer to update scenarios, add modules, and review results as your processes change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WIX: Strip with horizontal list -->
+<section id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Discovery call</strong><br>We define the behavior to change and how you’ll measure it.</li>
+      <li><strong>Proposal</strong><br>A fixed price, scope, and timeline within 48 hours.</li>
+      <li><strong>Build and review</strong><br>Draft, two rounds of revisions, and final delivery.</li>
+      <li><strong>Launch and follow-up</strong><br>Rollout support and a results check-in.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- WIX: Strip with image + text -->
+<section id="about">
+  <div class="wrap about">
+    <div class="photo">Add your photo</div>
+    <div>
+      <h2>About</h2>
+      <p>Write 3 to 4 honest sentences: your supply chain background, why you build training, and who you work best with.</p>
+      <p>Add a testimonial here once your first pilot client gives one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WIX: Strip (dark) with heading, text, button linking to scheduler (Wix Bookings or Calendly) -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Talk through your training needs</h2>
+    <p class="lede">Fifteen minutes, no pitch deck. Tell me what your managers are struggling with and I’ll tell you what I’d build.</p>
+    <a class="btn" href="https://calendly.com/your-link">Book a 15-minute call</a>
+    <p style="margin-top:18px">Or email <a href="mailto:you@yourdomain.com">you@yourdomain.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Brod-Ric. Training design and management for supply chain teams.</div>
+</footer>
+
+</body>
+</html>
